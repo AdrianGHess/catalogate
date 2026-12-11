@@ -1,49 +1,73 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --crema: #faf7f2;
+  --naranja: #e4572e;
+  --naranja-oscuro: #c4441f;
+  --verde: #25d366;
+  --texto: #2b2420;
+  --suave: #7a6f66;
+  --borde: #ebe3d8;
+  --radio: 14px;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
+}
+
+html,
+body {
   margin: 0;
+  padding: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+body {
+  background: var(--crema);
+  color: var(--texto);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.contenedor {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 28px 18px 56px;
+}
+
+.marca {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--naranja);
+  letter-spacing: -0.01em;
+}
+
+.titular {
+  font-size: 2.1rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 18px 0 10px;
+}
+
+.titular span {
+  color: var(--naranja);
+}
+
+.bajada {
+  font-size: 1.05rem;
+  color: var(--suave);
+  margin: 0 0 22px;
+}
+
+.tarjeta {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 16px;
+}
+
+.estado {
+  font-weight: 600;
+}
+
+.estado.error {
+  color: #b3261e;
 }
