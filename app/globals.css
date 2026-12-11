@@ -71,3 +71,146 @@ body {
 .estado.error {
   color: #b3261e;
 }
+
+/* ---------- Formularios y botones ---------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formulario h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--suave);
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  font-size: 1rem; /* 16 px evita el zoom automático en iPhone */
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 11px 12px;
+  width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--naranja);
+  outline-offset: 1px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.boton {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 16px;
+  width: 100%;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.boton.primario {
+  background: var(--naranja);
+  color: #fff;
+}
+
+.boton.primario:active {
+  background: var(--naranja-oscuro);
+}
+
+.boton.secundario {
+  background: #fff;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+
+.boton.grande {
+  font-size: 1.2rem;
+  padding: 20px 16px;
+}
+
+.nota {
+  font-size: 0.85rem;
+  color: var(--suave);
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.aviso {
+  background: #fff6e5;
+  border: 1px solid #f3dfb5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.aviso p {
+  margin: 0 0 8px;
+}
+
+.aviso.error {
+  background: #fdecea;
+  border-color: #f5c6c1;
+  color: #8a1c13;
+}
+
+.foto-ficha {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  background: var(--borde);
+}
+
+.analizando {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.analizando .estado {
+  margin: 0;
+  animation: latido 1.2s ease-in-out infinite;
+}
+
+@keyframes latido {
+  50% {
+    opacity: 0.45;
+  }
+}
