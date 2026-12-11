@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase, asegurarSesion } from "@/lib/supabase";
 import FormularioCatalogo from "@/components/FormularioCatalogo";
 import NuevoProducto from "@/components/NuevoProducto";
+import CompartirCatalogo from "@/components/CompartirCatalogo";
 
 const pesos = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
 
@@ -76,6 +77,20 @@ export default function Inicio() {
     setProductos((actuales) => [nuevo, ...actuales]);
   }
 
+  // Quita el producto del catálogo (y su foto de Storage).
+  async function quitarProducto(producto) {
+    if (!window.confirm(`¿Quitar "${producto.nombre}" de tu catálogo?`)) return;
+    const { error: fallo } = await supabase.from("productos").delete().eq("id", producto.id);
+    if (fallo) {
+      window.alert("No pudimos quitar el producto. Intenta de nuevo.");
+      return;
+    }
+    setProductos((actuales) => actuales.filter((p) => p.id !== producto.id));
+
+    const ruta = producto.foto_url?.split("/object/public/fotos/")[1];
+    if (ruta) supabase.storage.from("fotos").remove([decodeURIComponent(ruta)]);
+  }
+
   return (
     <main className="contenedor">
       <div className="marca">📸 Catalógate</div>
@@ -128,6 +143,8 @@ export default function Inicio() {
 
           <NuevoProducto onGuardar={guardarProducto} />
 
+          <CompartirCatalogo catalogo={catalogo} />
+
           <h2 className="subtitulo">Mis productos ({productos.length})</h2>
           {productos.length === 0 ? (
             <p className="nota">Aún no tienes productos. Toma tu primera foto 👆</p>
@@ -139,6 +156,9 @@ export default function Inicio() {
                   <div className="producto-info">
                     <b>{p.nombre}</b>
                     <span className="precio">{pesos.format(p.precio || 0)}</span>
+                    <button className="boton secundario chico" onClick={() => quitarProducto(p)}>
+                      Quitar
+                    </button>
                   </div>
                 </article>
               ))}
