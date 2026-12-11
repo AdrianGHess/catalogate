@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📸 Catalógate
 
-## Getting Started
+**Una foto y tu producto queda listo para vender por WhatsApp.**
 
-First, run the development server:
+Toma una foto de tu producto y Claude escribe el nombre, la descripción, la categoría y un precio
+sugerido en pesos. La ficha entra a un catálogo público con link y QR que se actualiza en vivo, y
+tus clientes piden con un toque por WhatsApp.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Hecho en el Supabase x Claude Build Day CDMX (10 de diciembre de 2026).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cómo funciona
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. 📸 El negocio toma o sube una foto.
+2. ✨ Claude (visión) escribe la ficha con precio en MXN; el negocio la corrige si quiere.
+3. 💬 El producto aparece en el catálogo público y el cliente lo pide por WhatsApp.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Con qué está hecho
 
-## Learn More
+- **Next.js** (App Router, JavaScript, CSS plano), publicado en **Vercel**.
+- **Supabase**
+  - **Auth** anónimo: entras sin registrarte.
+  - **Database** con seguridad por fila (RLS): cualquiera ve el catálogo, solo el dueño crea o borra.
+  - **Storage**: bucket público `fotos`, cada usuario sube solo a su carpeta.
+  - **Realtime**: el catálogo público se actualiza sin recargar.
+- **Claude** (`@anthropic-ai/sdk`) lee la foto en el servidor (`/api/analizar`).
 
-To learn more about Next.js, take a look at the following resources:
+## Correrlo en tu computadora
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. `npm install`
+2. Crea `.env.local` con:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=
+   ANTHROPIC_API_KEY=
+   ANTHROPIC_MODEL=claude-haiku-5-5
+   ```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. Pega `supabase/schema.sql` en el SQL Editor de Supabase y activa los inicios de sesión anónimos.
+4. `npm run dev` y abre `http://localhost:3000`.
